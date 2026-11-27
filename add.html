@@ -24,13 +24,14 @@ main { text-align: center; max-width: 420px; }
 <p class="lead">A friend wants to walk with you</p>
 
 <a id="open" class="btn open" href="walkclubs://add">Open in Walk Clubs</a>
+<p id="iabHint" class="small" hidden>Or open via the ⋯ menu</p>
 
 <p class="small">No app yet?</p>
 <a id="ios" class="btn store" href="https://apps.apple.com/app/id6824873979">App Store</a>
 <a id="android" class="btn store" href="https://play.google.com/store/apps/details?id=com.honeyhorny.walkclubs">Google Play</a>
 
 <div id="pinBox" hidden>
-  <p class="small">Then add this PIN</p>
+  <p id="pinLead" class="small">Then add this PIN</p>
   <div id="pin" class="pin"></div>
   <p class="small">Friends → PIN</p>
 </div>
@@ -52,6 +53,16 @@ main { text-align: center; max-width: 420px; }
     ? 'intent://add' + query + '#Intent;scheme=walkclubs;package=com.honeyhorny.walkclubs;S.browser_fallback_url=' +
       encodeURIComponent(play) + ';end'
     : 'walkclubs://add' + query;
+  // Messenger, Facebook and Instagram on iPhone open links in their own
+  // browser, which ignores walkclubs:// (LINE's lets it through). Offer
+  // Safari there instead (iOS 17+), the menu way, and the PIN.
+  var inApp = ios && /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua);
+  if (inApp) {
+    open.href = location.href.replace(/^https:/, 'x-safari-https:');
+    open.textContent = 'Open in Safari';
+    document.getElementById('iabHint').hidden = false;
+    document.getElementById('pinLead').textContent = 'Or add this PIN';
+  }
   if (android) document.getElementById('ios').hidden = true;
   if (ios) document.getElementById('android').hidden = true;
   if (pin) {
