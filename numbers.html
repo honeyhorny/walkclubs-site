@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://tucidcnjblpndshwksxu.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="server" content="https://tucidcnjblpndshwksxu.supabase.co">
+<meta name="key" content="sb_publishable_F5dB9iJ7erZ5GY-mW4pz2Q_E2fCVMir">
+<title>ตัวเลข Walk Clubs</title>
+<style>
+/* The owner's numbers: totals from owner_numbers() (0047_owner_numbers.sql),
+   drawn here. No number is in this file: it asks for a sign-in first, and the
+   server answers its owner alone. tools/numbers-page.mjs puts the server's
+   address in and writes the page to copy to the site. Colours are src/theme.js's, light and dark. */
+:root {
+  color-scheme: light;
+  --ground: #e7e5eb; --card: #f7f5f2; --raised: #fff; --sunk: #eeecf1;
+  --text: #2b2d38; --soft: #6e6b7a; --line: #d9d6de; --track: rgba(43,45,56,.1);
+  --one: #257de0; --two: #f47230; --tint: rgba(37,125,224,.14);
+  --warn: #fbebc5; --good: #2b7d4f; --bad: #c04935;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  color-scheme: dark;
+  --ground: #16151c; --card: #22212b; --raised: #2c2b37; --sunk: #1b1a22;
+  --text: #f2f0f6; --soft: #a9a6b5; --line: #3b3a48; --track: rgba(242,240,246,.12);
+  --one: #338ced; --two: #e76624; --tint: rgba(51,140,237,.2);
+  --warn: #3a3018; --good: #6fcf97; --bad: #e5735f;
+} }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ground: #16151c; --card: #22212b; --raised: #2c2b37; --sunk: #1b1a22;
+  --text: #f2f0f6; --soft: #a9a6b5; --line: #3b3a48; --track: rgba(242,240,246,.12);
+  --one: #338ced; --two: #e76624; --tint: rgba(51,140,237,.2);
+  --warn: #3a3018; --good: #6fcf97; --bad: #e5735f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.55 "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 24px; }
+h1 { font-size: 28px; line-height: 1.3; margin: 0; }
+h2 { font-size: 18px; line-height: 1.4; margin: 0; text-wrap: balance; }
+h3 { font-size: 15px; margin: 24px 0 8px; }
+.soft { color: var(--soft); font-size: 14px; }
+.sub { color: var(--soft); font-size: 14px; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border-radius: 16px; padding: 24px; grid-column: span 6; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.group { grid-column: 1 / -1; margin: 24px 0 0; font-size: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kpi { background: var(--card); border-radius: 16px; padding: 16px 24px; min-width: 0; }
+.kpi b { display: block; font-size: 32px; line-height: 1.25; }
+.kpi b small { font-size: 16px; font-weight: 600; color: var(--soft); }
+.up { color: var(--good); } .down { color: var(--bad); }
+.see { background: var(--raised); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.see ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.see li b { display: block; }
+.see li span { color: var(--soft); font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--soft); margin-bottom: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend i.ln { height: 3px; vertical-align: 4px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--soft); font-size: 12px; font-family: inherit; font-variant-numeric: tabular-nums; }
+.hit { fill: transparent; } .hit:hover { fill: var(--track); }
+.row { display: grid; grid-template-columns: 136px minmax(0, 1fr) 92px; gap: 12px; align-items: center; padding: 6px 0; font-size: 15px; }
+.row .v { text-align: right; font-variant-numeric: tabular-nums; }
+.row .v small { color: var(--soft); }
+.bar { height: 16px; background: var(--track); border-radius: 4px; }
+.bar i { display: block; height: 100%; background: var(--one); border-radius: 0 4px 4px 0; }
+.bar i:empty { min-width: 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; color: var(--soft); text-align: left; padding: 6px 8px; white-space: nowrap; }
+td { padding: 6px 8px; border-radius: 4px; white-space: nowrap; }
+.heat td + td { text-align: center; }
+details { margin-top: 12px; font-size: 14px; } summary { cursor: pointer; color: var(--soft); }
+details .scroll { max-height: 280px; overflow: auto; margin-top: 8px; }
+.note { background: var(--sunk); border-radius: 8px; padding: 8px 12px; font-size: 14px; color: var(--soft); margin: 16px 0 0; }
+.few { display: inline-block; background: var(--warn); border-radius: 8px; padding: 0 8px; font-size: 13px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin: 0; }
+.facts dt { color: var(--soft); font-size: 14px; } .facts dd { margin: 0; font-size: 24px; font-weight: 700; }
+a { color: inherit; } .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 24px; background: var(--one); color: #fff; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+button.quiet { background: none; color: var(--soft); font-weight: 400; font-size: 14px; padding: 4px 0; margin-left: auto; text-decoration: underline; }
+.gate { max-width: 360px; margin: 20vh auto 0; text-align: center; }
+.gate p { margin: 8px 0 24px; min-height: 1.55em; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--text); color: var(--card); border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 1.45; white-space: pre; opacity: 0; }
+@media (max-width: 760px) {
+  main { padding: 24px 16px 48px; } .card { grid-column: 1 / -1; padding: 16px; } .see { padding: 16px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .kpi { padding: 12px 16px; } .kpi b { font-size: 26px; }
+  .row { grid-template-columns: 112px minmax(0, 1fr) 76px; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<div id="tip" role="status"></div>
+<script>
+// What happened when, over the charts: add a line for each launch or post.
+const EVENTS = [
+  { day: '2026-12-16', label: 'iOS ขึ้นร้าน' },
+  { day: '2026-12-23', label: 'โพสต์กลุ่ม' },
+];
+
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const num = (n) => Number(n ?? 0).toLocaleString('en-US');
+const pct = (n, of) => (of ? Math.round((100 * n) / of) + '%' : '—');
+const date = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const FEW = 30; // Fewer people than this and a percentage says little yet.
+const few = (of) => (of < FEW ? ' <span class="few">คนยังน้อย</span>' : '');
+
+function change(now, before) {
+  if (now === before) return '<span class="soft">เท่ากับ 7 วันก่อนหน้า</span>';
+  const up = now > before;
+  return `<span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${num(Math.abs(now - before))}</span> <span class="soft">จาก ${num(before)}</span>`;
+}
+const kpi = (name, value, under) => `<div class="kpi"><span class="soft">${name}</span><b>${value}</b><span class="soft">${under}</span></div>`;
+const card = (title, sub, body, cls = '') => `<section class="card ${cls}"><h2>${title}</h2><p class="sub">${sub}</p>${body}</section>`;
+const legend = (items, line) => `<div class="legend">${items.map(([c, t]) => `<span><i class="${line ? 'ln' : ''}" style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+
+function rows(list, max, right) {
+  return list.map((r) => `<div class="row" data-tip="${esc(r.name)}: ${esc(r.n)} คน"><span>${r.dot ? `<i class="dot" style="background:${r.dot}"></i>` : ''}${esc(r.name)}</span>
+    <div class="bar"><i style="width:${max ? (100 * r.n) / max : 0}%"></i></div><span class="v">${right(r)}</span></div>`).join('');
+}
+
+// Days along the bottom, one axis, the events as marks above.
+function chart(days, series, kind) {
+  const W = innerWidth < 760 ? 440 : 1040, H = 236, L = 28, T = 28, B = 24;
+  const top = Math.max(4, ...days.map((d) => (kind === 'bars' ? series.reduce((n, s) => n + d[s.key], 0) : Math.max(...series.map((s) => d[s.key])))));
+  const step = Math.max(1, Math.ceil(top / 4)), max = step * 4;
+  const slot = (W - L) / days.length, y = (v) => T + (H - T - B) * (1 - v / max), x = (i) => L + slot * (i + 0.5);
+  let s = '';
+  for (let v = 0; v <= max; v += step) s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v ? 1 : 1.5}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const gap = W < 500 ? 14 : 7;
+  days.forEach((d, i) => { if ((days.length - 1 - i) % gap === 0) s += `<text x="${Math.min(x(i), W - 18)}" y="${H - 4}" text-anchor="middle">${date(d.day)}</text>`; });
+  for (const e of EVENTS) {
+    const i = days.findIndex((d) => d.day === e.day);
+    if (i >= 0) s += `<line x1="${x(i)}" x2="${x(i)}" y1="16" y2="${y(0)}" stroke="var(--soft)" stroke-dasharray="2 4"/><text x="${x(i) + 4}" y="11" text-anchor="end">${e.label}</text>`;
+  }
+  if (kind === 'bars') {
+    const w = Math.min(24, slot - 3);
+    days.forEach((d, i) => {
+      let at = 0;
+      series.forEach((q, k) => {
+        const v = d[q.key]; if (!v) return;
+        const y1 = y(at + v), h = y(at) - y1 - (at ? 2 : 0), last = !series.slice(k + 1).some((z) => d[z.key]), r = last ? Math.min(4, h) : 0, x0 = x(i) - w / 2;
+        s += `<path fill="${q.color}" d="M${x0} ${y1 + h}V${y1 + r}q0 ${-r} ${r} ${-r}H${x0 + w - r}q${r} 0 ${r} ${r}V${y1 + h}Z"/>`;
+        at += v;
+      });
+    });
+  } else {
+    for (const q of series) {
+      s += `<polyline fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round" points="${days.map((d, i) => `${x(i)},${y(d[q.key])}`).join(' ')}"/>`;
+    }
+  }
+  days.forEach((d, i) => {
+    const e = EVENTS.find((z) => z.day === d.day);
+    s += `<rect class="hit" x="${L + slot * i}" y="${T}" width="${slot}" height="${H - T - B}" data-tip="${date(d.day)}${e ? ' · ' + e.label : ''}\n${series.map((q) => `${q.name} ${d[q.key]}`).join('\n')}"/>`;
+  });
+  const table = `<details><summary>ดูเป็นตาราง</summary><div class="scroll"><table><tr><th>วันที่</th>${series.map((q) => `<th>${q.name}</th>`).join('')}</tr>${[...days].reverse().map((d) => `<tr><td>${date(d.day)}</td>${series.map((q) => `<td>${d[q.key]}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+  return `${legend(series.map((q) => [q.color, q.name]), kind !== 'bars')}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.map((q) => q.name).join(' และ ')} รายวัน">${s}</svg>${table}`;
+}
+
+function hours(list) {
+  const W = 480, H = 132, max = Math.max(1, ...list), slot = W / 24;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ชั่วโมงที่เล่น">${list.map((v, h) => {
+    const t = Math.round((v / max) * 92), r = Math.min(4, t), x0 = h * slot + 2, w = slot - 4;
+    return `${v ? `<path fill="var(--one)" d="M${x0} 108V${108 - t + r}q0 ${-r} ${r} ${-r}H${x0 + w - r}q${r} 0 ${r} ${r}V108Z"/>` : ''}<rect class="hit" x="${h * slot}" y="8" width="${slot}" height="100" data-tip="${h}:00–${h}:59\n${v} ครั้ง"/>${h % 6 === 0 ? `<text x="${h * slot + 2}" y="126">${h}:00</text>` : ''}`;
+  }).join('')}<line x1="0" x2="${W}" y1="108" y2="108" stroke="var(--line)" stroke-width="1.5"/></svg>`;
+}
+
+// A phone's clock says roughly where: enough to choose when and where to post.
+const PLACES = { '-480': 'อเมริกา ฝั่งตะวันตก', '-420': 'อเมริกา แถบภูเขา', '-360': 'อเมริกา ตอนกลาง', '-300': 'อเมริกา ฝั่งตะวันออก', '-240': 'แคนาดา แอตแลนติก', '-180': 'บราซิล', 0: 'อังกฤษ', 60: 'ยุโรป', 120: 'ยุโรปตะวันออก', 330: 'อินเดีย', 420: 'ไทย เวียดนาม', 480: 'สิงคโปร์ มาเลเซีย', 540: 'ญี่ปุ่น เกาหลี', 600: 'ออสเตรเลีย ตะวันออก', 630: 'ออสเตรเลีย ใต้', 660: 'ออสเตรเลีย ตะวันออก', 780: 'นิวซีแลนด์' };
+const place = (m) => PLACES[m] ?? `UTC${m < 0 ? '−' : '+'}${Math.abs(m) / 60}`;
+
+// What stands out, worked out from the numbers, never written by hand.
+function standsOut(n) {
+  const out = [];
+  const a = n.phones.android;
+  if (a && a.played >= 4 && a.walked < a.played / 2) out.push([`Android เล่น ${a.played} คน แต่มีก้าวเข้าระบบ ${a.walked} คน`, 'น่าจะติดที่ Health Connect: ยังไม่ติดตั้ง ไม่ได้อนุญาต หรืออ่านไม่ขึ้น']);
+  const idle = n.players - n.walkers;
+  if (idle > n.players * 0.3) out.push([`${idle} จาก ${n.players} บัญชีไม่เคยมีก้าวเลย`, 'บางส่วนน่าจะเป็นเครื่องตรวจแอปของ Google และ Apple ดูจำนวนคนที่เดินแทนยอดบัญชี']);
+  const steps = [['เปิดแอป', n.path.opened], ['สร้างตัวละคร', n.path.made], ['เดินก้าวแรก', n.path.walked], ['เดินครบ 3,000 ก้าว', n.path.far]];
+  let worst = null;
+  for (let i = 2; i < steps.length; i++) { const lost = 1 - steps[i][1] / (steps[i - 1][1] || 1); if (steps[i - 1][1] >= 10 && (!worst || lost > worst.lost)) worst = { lost, from: steps[i - 1], to: steps[i] }; }
+  if (worst) out.push([`คนใหม่หายมากสุดช่วง "${worst.to[0]}"`, `จาก ${worst.from[1]} คน เหลือ ${worst.to[1]} คน ใน 28 วัน`]);
+  if (n.nextDay.of >= 10) out.push([`กลับมาเดินวันถัดไป ${n.nextDay.n} จาก ${n.nextDay.of} คน`, 'เลขนี้ขยับช้าแต่บอกอนาคตของเกมดีที่สุด แก้ตรงนี้ก่อนหาคนเพิ่ม']);
+  return out.slice(0, 4);
+}
+
+function draw(n, preview) {
+  const c = n.clubs, CLUB = { RED: ['แดง', '#e8634f'], BLUE: ['น้ำเงิน', '#4f8fe6'], GREEN: ['เขียว', '#5dbe6e'], YELLOW: ['เหลือง', '#edb43a'] };
+  const path = [['เปิดแอป', n.path.opened], ['สร้างตัวละคร', n.path.made], ['เดินก้าวแรก', n.path.walked], ['เดินครบ 3,000 ก้าว', n.path.far], ['Add mist ให้โหนด', n.path.charged], ['มีเพื่อน', n.path.friended]].map(([name, v]) => ({ name, n: v }));
+  const used = [['Daily box', 'dailyBox'], ['Add mist', 'charge'], ['Walk Box', 'walkBox'], ['ถ่าย Snap', 'snap'], ['เพิ่มเพื่อน', 'friend'], ['ให้หัวใจ', 'heart'], ['Shield', 'shield']].map(([name, k]) => ({ name, n: n.used[k] })).sort((a, b) => b.n - a.n);
+  const cols = Math.max(1, ...n.weeks.map((w) => w.back.length));
+  const heat = (v, of) => `background:color-mix(in srgb, var(--one) ${Math.round(8 + 42 * (of ? v / of : 0))}%, transparent)`;
+  const r = n.requests, mb = (b) => (b / 1048576).toFixed(1), phone = { ios: 'iPhone', android: 'Android', other: 'อื่นๆ' };
+  const see = standsOut(n), friends = n.friends, all = friends.none + friends.one + friends.few + friends.many;
+  document.getElementById('page').replaceChildren($(`
+<header><h1>ตัวเลข Walk Clubs</h1><span class="soft">${new Date(n.at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}${preview ? ' · ตัวอย่างหน้าตา ใช้ยอดจริง ณ เวลานี้' : ''}</span>${preview ? '' : '<button class="quiet" id="out">ออก</button>'}</header>
+<div class="kpis">
+${kpi('คนที่เคยเดินจริง', num(n.walkers), `จาก ${num(n.players)} บัญชี`)}
+${kpi('บัญชีใหม่ 7 วัน', num(n.new7), change(n.new7, n.new7before))}
+${kpi('เดิน 7 วันนี้', `${num(n.walked7)} <small>คน</small>`, change(n.walked7, n.walked7before))}
+${kpi('เล่น 7 วันนี้', `${num(n.played7)} <small>คน</small>`, change(n.played7, n.played7before))}
+${kpi('กลับมาวันถัดไป', pct(n.nextDay.n, n.nextDay.of), `${n.nextDay.n} จาก ${n.nextDay.of} คน${few(n.nextDay.of)}`)}
+${kpi('กลับมาสัปดาห์ถัดไป', pct(n.nextWeek.n, n.nextWeek.of), `${n.nextWeek.n} จาก ${n.nextWeek.of} คน${few(n.nextWeek.of)}`)}
+</div>
+${see.length ? `<section class="see"><h2>น่าดูตอนนี้</h2><ul>${see.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>` : ''}
+<div class="grid">
+<h2 class="group">คนมาจากไหน</h2>
+${card('บัญชีใหม่ต่อวัน', 'ดูว่าโพสต์ไหนพาคนเข้ามา', chart(n.days, [{ key: 'signed', name: 'ล็อกอินแล้ว', color: 'var(--one)' }, { key: 'guest', name: 'ยังเป็น Guest', color: 'var(--two)' }], 'bars'), 'wide')}
+${card('คนที่เดินอยู่ที่ไหน', 'จากเวลาบนมือถือ เฉพาะคนที่เปิดแจ้งเตือนและเดินใน 28 วัน', rows(n.clocks.slice(0, 8).map((k) => ({ name: place(k.mins), n: k.n })), Math.max(1, ...n.clocks.map((k) => k.n)), (x) => x.n))}
+${card('มือถือ', 'ใน 28 วัน เฉพาะเครื่องที่เปิดแจ้งเตือน', `<table><tr><th></th><th>เล่น</th><th>มีก้าวเข้า</th></tr>${Object.entries(n.phones).map(([k, v]) => `<tr><td>${phone[k] ?? esc(k)}</td><td>${v.played} คน</td><td>${v.walked} คน</td></tr>`).join('')}</table><p class="note">ถ้า "มีก้าวเข้า" น้อยกว่า "เล่น" มาก แปลว่าเครื่องแบบนั้นนับก้าวไม่ขึ้น</p>`)}
+<h2 class="group">มาแล้วอยู่ไหม</h2>
+${card('ทางเดินของคนใหม่', 'คนใหม่ 28 วัน ไปถึงขั้นไหน', rows(path, path[0].n, (x) => `${num(x.n)} <small>${pct(x.n, path[0].n)}</small>`) + `<p class="note">"เปิดแอป" รวมเครื่องตรวจแอปของร้านค้าด้วย ล็อกอินแล้ว ${n.path.signed} จาก ${n.path.made} คน</p>`)}
+${card('กลับมาเดินในสัปดาห์ต่อมา', 'แต่ละแถวคือคนที่เริ่มเดินสัปดาห์เดียวกัน', `<div class="scroll"><table class="heat"><tr><th>เริ่มสัปดาห์</th>${Array.from({ length: cols }, (_, i) => `<th>${i ? '+' + i : 'แรก'}</th>`).join('')}</tr>${n.weeks.map((w) => `<tr><td>${date(w.week)}</td>${w.back.map((v) => `<td style="${heat(v, w.size)}" data-tip="${v} จาก ${w.size} คน">${v}</td>`).join('')}</tr>`).join('')}</table></div>
+<h3>มีเพื่อนแล้วกลับมามากกว่าไหม${few(n.nextWeekFriend.of)}</h3><table><tr><td>มีเพื่อนใน 3 วันแรก</td><td>${n.nextWeekFriend.n} จาก ${n.nextWeekFriend.of} คน</td></tr><tr><td>เล่นคนเดียว</td><td>${n.nextWeekAlone.n} จาก ${n.nextWeekAlone.of} คน</td></tr></table>`)}
+${card('เดินและเล่นต่อวัน', 'เล่น = ได้วัสดุหรือ Add mist วันนั้น', chart(n.days, [{ key: 'walked', name: 'เดิน', color: 'var(--one)' }, { key: 'played', name: 'เล่น', color: 'var(--two)' }], 'lines'), 'wide')}
+<h2 class="group">เล่นอะไรกัน</h2>
+${card('ใช้อะไรบ้าง', `7 วันล่าสุด จากคนที่เล่น ${n.played7} คน`, rows(used, n.played7, (x) => `${x.n} <small>${pct(x.n, n.played7)}</small>`))}
+${card('แต่ละสี', 'คนที่เดิน 7 วันนี้ จากสมาชิกทั้งหมด', rows(c.map((k) => ({ name: CLUB[k.club][0], dot: CLUB[k.club][1], n: k.walked7, of: k.players })), Math.max(1, ...c.map((k) => k.walked7)), (x) => `${x.n} <small>จาก ${x.of}</small>`))}
+${card('มีเพื่อนกี่คน', `คนที่เดินใน 28 วัน ${all} คน`, rows([['ยังไม่มี', friends.none], ['1 คน', friends.one], ['2–4 คน', friends.few], ['5 คนขึ้นไป', friends.many]].map(([name, v]) => ({ name, n: v })), all, (x) => `${x.n} <small>${pct(x.n, all)}</small>`))}
+${card('เล่นกันกี่โมง', `เวลา Add mist ตามนาฬิกาผู้เล่น 28 วัน จาก ${n.hoursBy} คน${few(n.hoursBy)}`, hours(n.hours))}
+<h2 class="group">เงินและระบบ</h2>
+${card('รายได้', 'ยอดเงินจริงดูที่ RevenueCat', `<dl class="facts"><div><dt>Club+ ตอนนี้</dt><dd>${n.plus}</dd></div><div><dt>เคยซื้อ Core</dt><dd>${n.buyers}</dd></div><div><dt>กด Join group</dt><dd>${n.community}</dd></div></dl><p class="note">คนซื้อนับการซื้อทดสอบของเราด้วย</p>`)}
+${card('คำขอเพื่อน', '28 วันล่าสุด', r ? `<dl class="facts"><div><dt>ส่ง</dt><dd>${r.asked}</dd></div><div><dt>รับ</dt><dd>${r.yes}</dd></div><div><dt>ไม่รับ</dt><dd>${r.no}</dd></div><div><dt>รอ</dt><dd>${r.waiting}</dd></div></dl>` : '<p class="note" style="margin:0">ยังไม่เปิดใช้ จะขึ้นเองเมื่อเปิด</p>')}
+${card('ความปลอดภัยและพื้นที่', 'แผนฟรีของ Supabase', `<dl class="facts"><div><dt>แจ้งรายงานที่ยังไม่ดู</dt><dd>${n.reports}</dd></div><div><dt>บล็อกกัน 28 วัน</dt><dd>${n.blocks28}</dd></div></dl><div style="margin-top:16px">${[['ฐานข้อมูล', n.dbBytes, 500], ['รูปภาพ', n.fileBytes, 1024]].map(([t, b, of]) => `<div class="row"><span>${t}</span><div class="bar"><i style="width:${Math.min(100, (100 * b) / 1048576 / of)}%"></i></div><span class="v">${mb(b)} <small>/ ${of === 1024 ? '1 GB' : of + ' MB'}</small></span></div>`).join('')}</div>`)}
+${card('ดูต่อที่อื่น', 'ตัวเลขที่เซิร์ฟเวอร์เราไม่มี', '<div class="links"><a href="https://appstoreconnect.apple.com/analytics" target="_blank" rel="noopener">ยอดโหลด iPhone</a><a href="https://play.google.com/console" target="_blank" rel="noopener">ยอดโหลด Android</a><a href="https://app.revenuecat.com" target="_blank" rel="noopener">รายได้</a><a href="https://sentry.io" target="_blank" rel="noopener">แอปค้าง</a></div>')}
+</div>`));
+}
+
+const tip = document.getElementById('tip');
+function showTip(e) {
+  const el = e.target.closest?.('[data-tip]');
+  if (!el) return void (tip.style.opacity = 0);
+  tip.textContent = el.dataset.tip;
+  tip.style.opacity = 1;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px';
+}
+addEventListener('pointermove', showTip);
+addEventListener('pointerdown', showTip);
+addEventListener('scroll', () => (tip.style.opacity = 0), { passive: true });
+
+// Draws, and again when the page turns narrow or wide.
+function show(n, preview) {
+  let narrow = innerWidth < 760;
+  const again = () => {
+    draw(n, preview);
+    const out = document.getElementById('out');
+    if (out) out.onclick = () => { sessionStorage.removeItem(KEPT); gate(); };
+  };
+  again();
+  onresize = () => { if (innerWidth < 760 !== narrow) { narrow = !narrow; again(); } };
+}
+
+// Signing in with the owner's own game account (Google), through Supabase
+// Auth's code flow: the code in the address is worth nothing without the
+// secret this tab kept. The pass lasts an hour and is gone with the tab.
+const SERVER = document.querySelector('meta[name=server]')?.content;
+const KEY = document.querySelector('meta[name=key]')?.content;
+const KEPT = 'numbers:pass', SECRET = 'numbers:secret';
+const b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+function gate(message = '') {
+  onresize = null;
+  document.getElementById('page').replaceChildren($('<div class="gate"><h1>ตัวเลข Walk Clubs</h1><p class="soft" role="status"></p><button id="in">เข้าด้วย Google</button></div>'));
+  document.querySelector('.gate p').textContent = message;
+  document.getElementById('in').onclick = signIn;
+}
+function wait() {
+  document.getElementById('page').replaceChildren($('<div class="gate"><h1>ตัวเลข Walk Clubs</h1><p class="soft" role="status">กำลังโหลด</p></div>'));
+}
+
+async function signIn() {
+  const secret = b64(crypto.getRandomValues(new Uint8Array(32)));
+  sessionStorage.setItem(SECRET, secret);
+  const hash = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret))));
+  location.href = SERVER + '/auth/v1/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: location.origin + location.pathname, code_challenge: hash, code_challenge_method: 's256' });
+}
+
+async function post(path, body, pass) {
+  const r = await fetch(SERVER + path, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json', ...(pass ? { authorization: 'Bearer ' + pass } : null) }, body: JSON.stringify(body) });
+  const answer = await r.json().catch(() => null);
+  return { ok: r.ok, status: r.status, answer };
+}
+
+async function start() {
+  const back = new URLSearchParams(location.search);
+  const code = back.get('code'), refused = back.get('error') || new URLSearchParams(location.hash.slice(1)).get('error');
+  if (code || refused) history.replaceState(null, '', location.pathname);
+  if (refused) return gate('เข้าไม่สำเร็จ ลองใหม่');
+  try {
+    if (code) {
+      wait();
+      const secret = sessionStorage.getItem(SECRET);
+      sessionStorage.removeItem(SECRET);
+      const got = await post('/auth/v1/token?grant_type=pkce', { auth_code: code, code_verifier: secret });
+      if (!got.ok || !got.answer?.access_token) return gate('เข้าไม่สำเร็จ ลองใหม่');
+      sessionStorage.setItem(KEPT, got.answer.access_token);
+    }
+    const pass = sessionStorage.getItem(KEPT);
+    if (!pass) return gate();
+    wait();
+    const got = await post('/rest/v1/rpc/owner_numbers', {}, pass);
+    if (got.ok) return show(got.answer, false);
+    sessionStorage.removeItem(KEPT);
+    gate(got.answer?.message === 'not yours' ? 'บัญชีนี้ไม่มีสิทธิ์ดู' : got.status === 401 ? 'หมดเวลา เข้าใหม่อีกครั้ง' : 'เซิร์ฟเวอร์ไม่ตอบ ลองใหม่');
+  } catch {
+    gate('ต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่');
+  }
+}
+
+// Data put in the page itself is the preview.
+const given = document.getElementById('data');
+if (given) show(JSON.parse(given.textContent), true);
+else if (SERVER && KEY) start();
+else document.getElementById('page').textContent = 'หน้านี้ยังไม่เปิดใช้';
+</script>
+</body>
+</html>
